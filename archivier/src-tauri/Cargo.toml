@@ -12,13 +12,13 @@ name = "app_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
-tauri-build = { version = "2" }
+tauri-build = { version = "2", features = [] }
 
 [dependencies]
 serde_json = "1"
 serde = { version = "1", features = ["derive"] }
 log = "0.4"
-tauri = { version = "2" }
+tauri = { version = "2", features = [] }
 
 # 数据库
 rusqlite = { version = "0.31", features = ["bundled"] }
