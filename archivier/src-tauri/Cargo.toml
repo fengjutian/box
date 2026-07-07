@@ -1,0 +1,38 @@
+[package]
+name = "archivier"
+version = "0.1.0"
+description = "一键归档桌面应用"
+authors = ["you"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2" }
+
+[dependencies]
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+log = "0.4"
+tauri = { version = "2" }
+
+# 数据库
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+# HTTP 请求 + HTML 解析
+reqwest = { version = "0.12", features = ["rustls-tls"] }
+scraper = "0.19"
+
+# 工具
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync"] }
+
+# Tauri 插件
+tauri-plugin-log = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-fs = "2"
